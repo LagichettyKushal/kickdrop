@@ -1,5 +1,5 @@
 function Footer() {
-  return <footer className="site-footer">Made with <span aria-label="love">❤️</span> by Kushal</footer>
+  return <footer className="site-footer">Made with ❤️ by Kushal</footer>
 }
 
 export default Footer
