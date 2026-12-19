@@ -31,6 +31,7 @@ img { display: block; max-width: 100%; }
 .site-logo { font-family: 'Unbounded', sans-serif; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 700; letter-spacing: -0.08em; }
 .bag-link { align-items: center; display: inline-flex; justify-content: center; position: relative; }
 .bag-count { align-items: center; background: var(--color-accent); border: 2px solid var(--color-background); border-radius: 999px; color: #000; display: flex; font-size: 0.68rem; font-weight: 700; height: 20px; justify-content: center; position: absolute; right: -10px; top: -7px; width: 20px; }
+.bag-count.is-bumping { animation: bag-bump 260ms ease-out; }
 .tap-target { min-height: 44px; min-width: 44px; }
 .page-content { min-height: calc(100vh - 72px); padding-bottom: calc(var(--footer-height) + 32px); }
 .page-placeholder { display: grid; min-height: calc(100vh - 146px); padding: clamp(32px, 8vw, 112px) clamp(20px, 5vw, 72px); place-content: center start; }
@@ -39,4 +40,5 @@ img { display: block; max-width: 100%; }
 .site-footer { align-items: center; background: var(--color-panel); border-top: 1px solid var(--color-border); bottom: 0; color: var(--color-muted); display: flex; font-size: 0.8rem; height: var(--footer-height); justify-content: center; left: 0; position: fixed; right: 0; z-index: 10; }
 .route-transition { animation: route-enter 180ms ease-out both; }
 @keyframes route-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bag-bump { 50% { transform: scale(1.32); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }

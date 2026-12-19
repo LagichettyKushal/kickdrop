@@ -6,13 +6,15 @@ import BagPage from './pages/BagPage'
 import CouponsPage from './pages/CouponsPage'
 import CheckoutPage from './pages/CheckoutPage'
 import SuccessPage from './pages/SuccessPage'
+import { BagProvider, useBag } from './state/BagContext'
 
-function App() {
+function AppContent() {
   const location = useLocation()
+  const { itemCount } = useBag()
 
   return (
     <div className="app-shell">
-      <Header bagCount={0} />
+      <Header bagCount={itemCount} />
       <main className="page-content">
         <div className="route-transition" key={location.pathname}>
           <Routes location={location}>
@@ -27,6 +29,10 @@ function App() {
       <Footer />
     </div>
   )
+}
+
+function App() {
+  return <BagProvider><AppContent /></BagProvider>
 }
 
 export default App
