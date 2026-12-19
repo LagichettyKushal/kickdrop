@@ -39,6 +39,16 @@ test('an expired coupon is unavailable with a clear expiry reason', () => {
   assert.equal(status.reason, 'Expired on 30 Nov 2026')
 })
 
+test('an eligible coupon returns an empty status reason', () => {
+  assert.deepEqual(getCouponStatus(findCoupon('SOLE10'), 500, fixedNow), { eligible: true, reason: '' })
+})
+
+test('a coupon remains valid through the final millisecond of its expiry date', () => {
+  const coupon = findCoupon('SOLE10')
+  assert.equal(getCouponStatus(coupon, 500, new Date('2027-06-30T23:59:59.999')).eligible, true)
+  assert.equal(getCouponStatus(coupon, 500, new Date('2027-07-01T00:00:00.000')).eligible, false)
+})
+
 test('a flat coupon can never discount more than the subtotal', () => {
   const smallFlatCoupon = { code: 'TEST', type: 'flat', value: 500, minOrder: 0, expiresOn: '2027-06-30' }
   assert.equal(getCouponDiscount(smallFlatCoupon, 349, fixedNow), 349)
