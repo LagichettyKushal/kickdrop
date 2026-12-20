@@ -11,7 +11,7 @@
 .hero-copy { max-width: 720px; }
 .hero-kicker { color: var(--color-accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; margin: 0 0 1rem; }
 .drop-hero h1, .section-heading h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(3.3rem, 8.8vw, 8.4rem); letter-spacing: -.075em; line-height: .84; margin: 0; }
-.drop-hero h1 span, .section-heading h2 span { -webkit-text-stroke: 1.5px var(--color-text); color: transparent; }
+.drop-hero h1 span, .section-heading h2 span { color: var(--color-accent); }
 .hero-summary { color: var(--color-muted); font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.55; margin: 1.8rem 0; max-width: 34ch; }
 .button { align-items: center; border: 1px solid transparent; border-radius: 999px; display: inline-flex; font-weight: 700; justify-content: center; min-height: 44px; padding: .7rem 1.2rem; transition: transform 150ms ease, background-color 150ms ease; }
 .button:active { transform: scale(.97); }
