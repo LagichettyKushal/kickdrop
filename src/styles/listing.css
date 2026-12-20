@@ -35,3 +35,13 @@
 @media (max-width: 720px) { .drop-hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 3rem; }.hero-art { max-width: 290px; order: -1; }.drop-hero h1 { font-size: clamp(3rem, 16vw, 5.2rem); }.filter-controls { flex-direction: column; }.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.dialog-backdrop { padding: 0; }.variant-dialog { border-bottom: 0; border-left: 0; border-right: 0; max-width: none; padding-bottom: 1.5rem; }.toast { max-width: calc(100% - 2rem); width: max-content; } }
 @media (max-width: 460px) { .product-grid { grid-template-columns: 1fr; }.marquee-track { font-size: .62rem; }.hero-art { max-width: 250px; }.filter-bar-topline { align-items: flex-start; flex-direction: column; }.filter-controls { gap: .65rem; } }
 @media (prefers-reduced-motion: reduce) { .marquee-track, .orbit-ring, .product-skeleton { animation: none; }.marquee-track { transform: none; }.product-card, .product-image-panel img, .card-add-button { transition: none; } }
+
+/* Portaled above route transitions, header, footer and page overflow. */
+.dialog-backdrop { align-items: center; background: rgba(0, 0, 0, .76); display: flex; inset: 0; justify-content: center; padding: 1rem; position: fixed; z-index: 100; animation: dialog-backdrop-in 160ms ease-out both; }
+.variant-dialog { background: var(--color-panel); border: 1px solid var(--color-border); border-radius: 10px; max-height: calc(100vh - 2rem); max-width: 480px; overflow-y: auto; padding: 1.4rem; position: relative; width: 100%; animation: dialog-panel-in 180ms ease-out both; }
+@keyframes dialog-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-panel-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (min-width: 641px) and (max-width: 720px) { .dialog-backdrop { align-items: center; padding: 1rem; }.variant-dialog { border: 1px solid var(--color-border); border-radius: 10px; margin-bottom: 0; max-width: 480px; padding: 1.4rem; } }
+@media (max-width: 640px) { .dialog-backdrop { align-items: flex-end; padding: 0; }.variant-dialog { border: 1px solid var(--color-border); border-bottom: 0; border-radius: 18px 18px 0 0; margin-bottom: var(--footer-height); max-height: 85vh; max-width: none; padding: 1.25rem; animation: dialog-sheet-up 190ms ease-out both; } }
+@keyframes dialog-sheet-up { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .dialog-backdrop, .variant-dialog { animation: none; } }

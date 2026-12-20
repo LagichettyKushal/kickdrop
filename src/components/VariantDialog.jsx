@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { formatMoney } from '../utils/formatMoney.js'
 
-function VariantDialog({ product, onClose, onAdd, isAtMaximum }) {
+function VariantDialog({ product, onClose, onAdd, isAtMaximum = () => false, initialSize = '', initialColour = product.variants.colours[0], submitLabel = 'Add to bag' }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
   const sizeGroupRef = useRef(null)
-  const [size, setSize] = useState('')
-  const [colour, setColour] = useState(product.variants.colours[0])
+  const [size, setSize] = useState(initialSize)
+  const [colour, setColour] = useState(initialColour)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -42,7 +43,7 @@ function VariantDialog({ product, onClose, onAdd, isAtMaximum }) {
     onAdd(product, size, colour)
   }
 
-  return (
+  return createPortal(
     <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <section className="variant-dialog" role="dialog" aria-modal="true" aria-labelledby="variant-dialog-title" ref={dialogRef}>
         <button className="dialog-close tap-target" type="button" aria-label="Close variant picker" onClick={onClose} ref={closeButtonRef}>×</button>
@@ -53,9 +54,10 @@ function VariantDialog({ product, onClose, onAdd, isAtMaximum }) {
         </fieldset>
         <fieldset className="variant-fieldset"><legend>Colour</legend><div className="radio-chips">{product.variants.colours.map((option) => <label className="radio-chip" key={option}><input type="radio" name="colour" value={option} checked={colour === option} onChange={() => setColour(option)} /><span>{option}</span></label>)}</div></fieldset>
         <p id="size-error" className="variant-error" aria-live="assertive">{error}</p>
-        <button className="button button-primary dialog-submit" type="button" onClick={handleSubmit}>Add to bag</button>
+        <button className="button button-primary dialog-submit" type="button" onClick={handleSubmit}>{submitLabel}</button>
       </section>
     </div>
+    , document.body,
   )
 }
 
