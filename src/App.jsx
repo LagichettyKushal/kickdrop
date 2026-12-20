@@ -4,7 +4,7 @@ import Footer from './components/Footer'
 import Listing from './pages/Listing'
 import Bag from './pages/Bag'
 import Coupons from './pages/Coupons'
-import CheckoutPage from './pages/CheckoutPage'
+import Checkout from './pages/Checkout'
 import SuccessPage from './pages/SuccessPage'
 import { BagProvider, useBag } from './state/BagContext'
 
@@ -21,7 +21,7 @@ function AppContent() {
             <Route path="/" element={<Listing />} />
             <Route path="/bag" element={<Bag />} />
             <Route path="/coupons" element={<Coupons />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/checkout" element={<Checkout />} />
             <Route path="/success" element={<SuccessPage />} />
           </Routes>
         </div>
