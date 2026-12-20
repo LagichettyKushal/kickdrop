@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { detectCardBrand, formatCardNumber, formatExpiry, isCodAllowed, validateCardName, validateCardNumber, validateCvv, validateExpiry, validatePhone, validatePincode, validateUpiId } from './payment.js'
+
+test('UPI validator accepts valid IDs and explains invalid input', () => { assert.equal(validateUpiId(' name@bank ').valid, true); assert.equal(validateUpiId('').message, 'Enter your UPI ID.'); assert.equal(validateUpiId('bad').valid, false) })
+test('card formatting groups digits and caps at sixteen', () => { assert.equal(formatCardNumber('4242 4242 4242 4242 99'), '4242 4242 4242 4242') })
+test('card brands detect Visa Mastercard and RuPay', () => { assert.equal(detectCardBrand('4242'), 'Visa'); assert.equal(detectCardBrand('555555'), 'Mastercard'); assert.equal(detectCardBrand('652123'), 'RuPay'); assert.equal(detectCardBrand('1234'), null) })
+test('card number validator checks length, Luhn, and supported brand', () => { assert.equal(validateCardNumber('4242 4242 4242 4242').valid, true); assert.equal(validateCardNumber('5555 5555 5555 4444').valid, true); assert.equal(validateCardNumber('6521 2345 6789 0126').valid, true); assert.match(validateCardNumber('4242 4242 4242 4243').message, /security check/); assert.match(validateCardNumber('1234 5678 9012 3456').message, /security check|supported/) })
+test('expiry formatting and validation cover past, current and future months', () => { assert.equal(formatExpiry('1228'), '12/28'); assert.equal(validateExpiry('01/20', new Date('2026-12-20')).valid, false); assert.equal(validateExpiry('12/26', new Date('2026-12-20')).valid, true); assert.equal(validateExpiry('01/27', new Date('2026-12-20')).valid, true); assert.equal(validateExpiry('13/27').valid, false) })
+test('CVV and card name validators require usable values', () => { assert.equal(validateCvv('123').valid, true); assert.equal(validateCvv('12').valid, false); assert.equal(validateCardName('Aarav Sharma').valid, true); assert.equal(validateCardName('1').valid, false) })
+test('phone and pincode validators enforce Indian formats', () => { assert.equal(validatePhone('9876543210').valid, true); assert.equal(validatePhone('1234567890').valid, false); assert.equal(validatePincode('500081').valid, true); assert.equal(validatePincode('012345').valid, false) })
+test('COD is allowed below ₹5,000 only', () => { assert.equal(isCodAllowed(4999), true); assert.equal(isCodAllowed(5000), false) })
