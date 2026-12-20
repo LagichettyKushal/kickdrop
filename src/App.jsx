@@ -3,7 +3,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Listing from './pages/Listing'
 import Bag from './pages/Bag'
-import CouponsPage from './pages/CouponsPage'
+import Coupons from './pages/Coupons'
 import CheckoutPage from './pages/CheckoutPage'
 import SuccessPage from './pages/SuccessPage'
 import { BagProvider, useBag } from './state/BagContext'
@@ -20,7 +20,7 @@ function AppContent() {
           <Routes location={location}>
             <Route path="/" element={<Listing />} />
             <Route path="/bag" element={<Bag />} />
-            <Route path="/coupons" element={<CouponsPage />} />
+            <Route path="/coupons" element={<Coupons />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/success" element={<SuccessPage />} />
           </Routes>
