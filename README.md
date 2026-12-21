@@ -3,6 +3,7 @@
 A 5-screen mocked shopping flow for a fictional sneaker store, built for the Quickeee Software Development Intern engineering assignment.
 
 **Live:** (https://kickdrop-seven.vercel.app/) 
+
 **Flow:** Product listing → Bag → Coupons → Checkout → Success
 
 ## Run it
