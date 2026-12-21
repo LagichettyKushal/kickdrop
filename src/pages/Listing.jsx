@@ -9,6 +9,7 @@ import { products } from '../data/products.js'
 import { useBag } from '../state/BagContext'
 import { getLineId } from '../state/bagReducer.js'
 import { filterProducts } from '../utils/filterProducts.js'
+import { formatSize } from '../utils/formatSize.js'
 import '../styles/listing.css'
 
 const defaultFilters = { category: 'All', priceFilter: 'any', sort: 'featured' }
@@ -43,7 +44,7 @@ function Listing() {
   function addSelectedProduct(product, size, colour) {
     addItem(product.id, size, colour)
     closeDialog()
-    announceRef.current.textContent = `Added ${product.name}, UK ${size}, ${colour} to your bag.`
+    announceRef.current.textContent = `Added ${product.name}, ${formatSize(product, size)}, ${colour} to your bag.`
     setToastVisible(true)
   }
 

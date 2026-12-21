@@ -1,5 +1,7 @@
+import { formatSize } from '../utils/formatSize.js'
+
 function QuantityStepper({ line, onSetQty }) {
-  const label = `${line.name}, UK ${line.size}, ${line.colour}`
+  const label = `${line.name}, ${formatSize(line, line.size)}, ${line.colour}`
 
   return (
     <div className="quantity-stepper">

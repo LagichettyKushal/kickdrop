@@ -18,7 +18,7 @@ export function BagProvider({ children }) {
   const value = useMemo(() => {
     const lines = state.lines.map((line) => {
       const product = products.find((item) => item.id === line.productId)
-      return { ...line, name: product.name, brand: product.brand, image: product.image, alt: product.alt, price: product.price, mrp: product.mrp, variants: product.variants, availableVariants: product.variants }
+      return { ...line, category: product.category, name: product.name, brand: product.brand, image: product.image, alt: product.alt, price: product.price, mrp: product.mrp, variants: product.variants, availableVariants: product.variants }
     })
     const coupon = coupons.find((item) => item.code === state.couponCode) || null
     const totals = calculateTotals(lines, coupon)

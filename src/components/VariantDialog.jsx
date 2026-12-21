@@ -49,7 +49,7 @@ function VariantDialog({ product, onClose, onAdd, isAtMaximum = () => false, ini
         <button className="dialog-close tap-target" type="button" aria-label="Close variant picker" onClick={onClose} ref={closeButtonRef}>×</button>
         <div className="dialog-product"><img src={product.image} alt="" /><div><p>{product.brand}</p><h2 id="variant-dialog-title">{product.name}</h2><strong>{formatMoney(product.price)}</strong></div></div>
         <fieldset className="variant-fieldset" ref={sizeGroupRef} tabIndex="-1" aria-describedby={error ? 'size-error' : undefined}>
-          <legend>Choose UK size</legend>
+          <legend>Choose {product.category === 'Accessories' ? 'size' : 'UK size'}</legend>
           <div className="radio-chips">{product.variants.sizes.map((option) => <label className="radio-chip" key={option}><input type="radio" name="size" value={option} checked={size === option} onChange={() => { setSize(option); setError('') }} /><span>{option}</span></label>)}</div>
         </fieldset>
         <fieldset className="variant-fieldset"><legend>Colour</legend><div className="radio-chips">{product.variants.colours.map((option) => <label className="radio-chip" key={option}><input type="radio" name="colour" value={option} checked={colour === option} onChange={() => setColour(option)} /><span>{option}</span></label>)}</div></fieldset>

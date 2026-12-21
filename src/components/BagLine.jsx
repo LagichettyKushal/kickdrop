@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { formatMoney } from '../utils/formatMoney.js'
 import QuantityStepper from './QuantityStepper'
+import { formatSize } from '../utils/formatSize.js'
 
 function BagLine({ line, onSetQty, onChangeVariant, onRemove, removeButtonRef }) {
   const [imageSource, setImageSource] = useState(line.image)
@@ -17,7 +18,7 @@ function BagLine({ line, onSetQty, onChangeVariant, onRemove, removeButtonRef })
       <div className="bag-line-details">
         <p className="bag-line-brand">{line.brand}</p>
         <h2>{line.name}</h2>
-        <p className="bag-line-variant">UK {line.size} / {line.colour}</p>
+        <p className="bag-line-variant">{formatSize(line, line.size)} / {line.colour}</p>
         <p className="bag-line-price"><strong>{formatMoney(line.price)}</strong> <s>{formatMoney(line.mrp)}</s></p>
         <div className="bag-line-actions"><QuantityStepper line={line} onSetQty={onSetQty} /><button className="bag-text-button tap-target" type="button" onClick={(event) => onChangeVariant(line, event)}>Change variant</button><button className="bag-text-button remove-button tap-target" type="button" onClick={() => onRemove(line)} ref={removeButtonRef}>Remove</button></div>
       </div>

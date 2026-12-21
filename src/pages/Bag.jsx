@@ -7,6 +7,7 @@ import VariantDialog from '../components/VariantDialog'
 import { useBag } from '../state/BagContext'
 import { getLineId } from '../state/bagReducer.js'
 import { formatMoney } from '../utils/formatMoney.js'
+import { formatSize } from '../utils/formatSize.js'
 import '../styles/bag.css'
 
 function Bag() {
@@ -26,8 +27,8 @@ function Bag() {
     const willMerge = targetId !== product.lineId && lines.some((line) => line.lineId === targetId)
     changeVariant(product.lineId, size, colour)
     closeDialog()
-    if (willMerge) setNotice(`Merged with your existing UK ${size} ${colour} line.`)
-    else setNotice(`Updated ${product.name} to UK ${size}, ${colour}.`)
+    if (willMerge) setNotice(`Merged with your existing ${formatSize(product, size)} ${colour} line.`)
+    else setNotice(`Updated ${product.name} to ${formatSize(product, size)}, ${colour}.`)
   }
 
   function handleRemove(line) {

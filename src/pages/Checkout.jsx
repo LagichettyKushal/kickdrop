@@ -35,7 +35,7 @@ function Checkout() {
     processingRef.current = false
     if (!result.ok) { setStatus('idle'); setPaymentError(result.message); return }
     const paymentLabel = payment.method === 'upi' ? `UPI (${payment.upiId.trim() || 'Google Pay'})` : payment.method === 'card' ? `Card ending ${payment.card.number?.replace(/\D/g, '').slice(-4)}` : payment.method === 'netbanking' ? `Net banking (${payment.bank})` : 'Cash on delivery'
-    const order = { orderId: `KD-${crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`, placedAt: new Date().toISOString(), items: lines.map((line) => ({ name: line.name, brand: line.brand, image: line.image, size: line.size, colour: line.colour, qty: line.qty, lineTotal: line.price * line.qty })), totals: { totalMRP: totals.totalMRP, productDiscount: totals.productDiscount, couponDiscount: totals.couponDiscount, couponCode: coupon?.code || null, deliveryFee: totals.deliveryFee, payable: totals.payable }, paymentLabel, addressSummary }
+    const order = { orderId: `KD-${crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`, placedAt: new Date().toISOString(), items: lines.map((line) => ({ name: line.name, brand: line.brand, image: line.image, category: line.category, size: formatSize(line, line.size), colour: line.colour, qty: line.qty, lineTotal: line.price * line.qty })), totals: { totalMRP: totals.totalMRP, productDiscount: totals.productDiscount, couponDiscount: totals.couponDiscount, couponCode: coupon?.code || null, deliveryFee: totals.deliveryFee, payable: totals.payable }, paymentLabel, addressSummary }
     try { localStorage.setItem('kickdrop:v1:lastOrder', JSON.stringify(order)) } catch { /* storage is optional */ }
     navigate('/success')
   }
