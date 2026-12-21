@@ -6,6 +6,32 @@ A 5-screen mocked shopping flow for a fictional sneaker store, built for the Qui
 
 **Flow:** Product listing → Bag → Coupons → Checkout → Success
 
+## Screenshots
+
+### Desktop
+
+| Screen | Preview |
+|---|---|
+| Listing — hero | [<img src="./screenshots/desktop-1-listing-hero.png" alt="KICKDROP hero on desktop" width="240">](./screenshots/desktop-1-listing-hero.png) |
+| Listing — product grid | [<img src="./screenshots/desktop-2-listing-grid.png" alt="KICKDROP product grid on desktop" width="240">](./screenshots/desktop-2-listing-grid.png) |
+| Listing — size popup | [<img src="./screenshots/desktop-3-listing-size-popup.png" alt="KICKDROP size popup on desktop" width="240">](./screenshots/desktop-3-listing-size-popup.png) |
+| Bag | [<img src="./screenshots/desktop-4-bag.png" alt="KICKDROP bag on desktop" width="240">](./screenshots/desktop-4-bag.png) |
+| Coupons | [<img src="./screenshots/desktop-5-coupons.png" alt="KICKDROP coupons on desktop" width="240">](./screenshots/desktop-5-coupons.png) |
+| Checkout | [<img src="./screenshots/desktop-6-checkout.png" alt="KICKDROP checkout on desktop" width="240">](./screenshots/desktop-6-checkout.png) |
+| Success | [<img src="./screenshots/desktop-7-success.png" alt="KICKDROP order success on desktop" width="240">](./screenshots/desktop-7-success.png) |
+
+### Mobile
+
+| Screen | Preview |
+|---|---|
+| Listing — hero | [<img src="./screenshots/mobile-1-listing-hero.png" alt="KICKDROP hero on mobile" width="160">](./screenshots/mobile-1-listing-hero.png) |
+| Listing — product grid | [<img src="./screenshots/mobile-2-listing-grid.png" alt="KICKDROP product grid on mobile" width="160">](./screenshots/mobile-2-listing-grid.png) |
+| Listing — size popup | [<img src="./screenshots/mobile-3-listing-size-popup.png" alt="KICKDROP size popup on mobile" width="160">](./screenshots/mobile-3-listing-size-popup.png) |
+| Bag | [<img src="./screenshots/mobile-4-bag.png" alt="KICKDROP bag on mobile" width="160">](./screenshots/mobile-4-bag.png) |
+| Coupons | [<img src="./screenshots/mobile-5-coupons.png" alt="KICKDROP coupons on mobile" width="160">](./screenshots/mobile-5-coupons.png) |
+| Checkout | [<img src="./screenshots/mobile-6-checkout.png" alt="KICKDROP checkout on mobile" width="160">](./screenshots/mobile-6-checkout.png) |
+| Success | [<img src="./screenshots/mobile-7-success.png" alt="KICKDROP order success on mobile" width="160">](./screenshots/mobile-7-success.png) |
+
 ## Run it
 
 ```bash
