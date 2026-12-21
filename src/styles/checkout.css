@@ -9,3 +9,6 @@
 .method-tabs label { flex-wrap: wrap; }
 .method-tabs label small { bottom: auto; display: block; flex-basis: 100%; left: auto; position: static; right: auto; }
 @media (max-width: 520px) { .checkout-heading { align-items: flex-start; flex-direction: column; }.method-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }.address-form { grid-template-columns: 1fr; }.address-form label:nth-child(4), .address-form label:nth-child(5), .address-form label:nth-child(6), .address-form button { grid-column: auto; }.payment-error { align-items: flex-start; flex-direction: column; }.checkout-page { padding-left: 1rem; padding-right: 1rem; }.choice-row label { flex: 1 1 calc(50% - .6rem); }.choice-row label:last-child { flex-basis: 100%; } }
+.checkout-item img { background: #E8E8E8; border-radius: 8px; padding: .45rem; }
+.checkout-summary, .selected-address, .payment-error { border-radius: var(--radius-card); }
+.checkout-item img { background-color: var(--panel-grey); background-image: radial-gradient(circle at 50% 40%, rgba(255,255,255,.35), transparent 65%); border-radius: var(--radius-sm); overflow: hidden; }

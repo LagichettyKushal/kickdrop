@@ -8,7 +8,12 @@ function OrderItems({ order }) {
 
 function SuccessItem({ item }) {
   const [image, setImage] = useState(item.image)
-  return <div className="success-item"><img src={image} alt={`${item.name} product`} onError={() => setImage('/placeholder-shoe.svg')} /><div><strong>{item.name}</strong><span>{item.brand}</span><small>{formatSize(item, item.size)} / {item.colour} · Qty {item.qty}</small></div><b>{formatMoney(item.lineTotal)}</b></div>
+  function usePlaceholder(event) {
+    if (event.currentTarget.dataset.fallback) return
+    event.currentTarget.dataset.fallback = 'true'
+    setImage('/placeholder-shoe.svg')
+  }
+  return <div className="success-item"><img className={item.imageFix ? 'image-fix' : undefined} src={image} alt={`${item.name} product`} onError={usePlaceholder} /><div><strong>{item.name}</strong><span>{item.brand}</span><small>{formatSize(item, item.size)} / {item.colour} · Qty {item.qty}</small></div><b>{formatMoney(item.lineTotal)}</b></div>
 }
 
 export default OrderItems

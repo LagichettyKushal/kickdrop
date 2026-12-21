@@ -15,7 +15,7 @@ function ProductCard({ product, onAdd }) {
   return (
     <article className="product-card">
       <div className="product-image-panel">
-        <img src={imageSource} alt={product.alt} loading="lazy" onError={usePlaceholder} />
+        <img className={product.imageFix ? 'image-fix' : undefined} src={imageSource} alt={product.alt} loading="lazy" onError={usePlaceholder} />
         <span className="product-tag">No. {String(product.tag).padStart(2, '0')}</span>
         <span className="discount-pill">-{discountPercent}%</span>
         <button className="card-add-button tap-target" type="button" onClick={() => onAdd(product)}>Add to bag</button>

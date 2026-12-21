@@ -46,16 +46,16 @@ test('changing a variant to an existing variant merges quantities up to ten', ()
 })
 
 test('an applied coupon is removed with a notice when a line removal drops below its minimum', () => {
-  let state = add(emptyBagState, 'alley-low', '8', 'Black')
+  let state = add(emptyBagState, 'alley-low', '8', 'White')
   state = apply(state, 'DROP15')
-  state = bagReducer(state, { type: 'REMOVE_ITEM', payload: { lineId: getLineId('alley-low', '8', 'Black') } })
+  state = bagReducer(state, { type: 'REMOVE_ITEM', payload: { lineId: getLineId('alley-low', '8', 'White') } })
 
   assert.equal(state.couponCode, null)
   assert.equal(state.couponNotice, 'DROP15 was removed: add ₹1,499 more to use it.')
 })
 
 test('an applied coupon stays when the remaining subtotal is still eligible', () => {
-  let state = add(emptyBagState, 'alley-low', '8', 'Black')
+  let state = add(emptyBagState, 'alley-low', '8', 'White')
   state = add(state, 'court-classic', '8', 'White')
   state = apply(state, 'DROP15')
   state = bagReducer(state, { type: 'REMOVE_ITEM', payload: { lineId: getLineId('court-classic', '8', 'White') } })
@@ -65,7 +65,7 @@ test('an applied coupon stays when the remaining subtotal is still eligible', ()
 })
 
 test('applying an expired or ineligible coupon is refused by the reducer', () => {
-  let state = add(emptyBagState, 'crew-socks-3-pack', 'M', 'White')
+  let state = add(emptyBagState, 'crew-socks-3-pack', 'M', 'Mixed')
   state = apply(state, 'OLDDROP')
   assert.equal(state.couponCode, null)
   state = apply(state, 'DROP15')
@@ -73,7 +73,7 @@ test('applying an expired or ineligible coupon is refused by the reducer', () =>
 })
 
 test('applying a second eligible coupon replaces the first coupon', () => {
-  let state = add(emptyBagState, 'alley-low', '8', 'Black')
+  let state = add(emptyBagState, 'alley-low', '8', 'White')
   state = apply(state, 'KICK100')
   state = apply(state, 'DROP15')
   assert.equal(state.couponCode, 'DROP15')
@@ -81,7 +81,7 @@ test('applying a second eligible coupon replaces the first coupon', () => {
 })
 
 test('clearing the bag resets lines, coupon, and notice', () => {
-  let state = add(emptyBagState, 'alley-low', '8', 'Black')
+  let state = add(emptyBagState, 'alley-low', '8', 'White')
   state = apply(state, 'KICK100')
   state = { ...state, couponNotice: 'Temporary note' }
   assert.deepEqual(bagReducer(state, { type: 'CLEAR_BAG' }), emptyBagState)

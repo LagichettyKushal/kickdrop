@@ -14,7 +14,7 @@ function BagLine({ line, onSetQty, onChangeVariant, onRemove, removeButtonRef })
 
   return (
     <article className="bag-line">
-      <div className="bag-line-image"><img src={imageSource} alt={line.alt} onError={usePlaceholder} /></div>
+      <div className="bag-line-image"><img className={line.imageFix ? 'image-fix' : undefined} src={imageSource} alt={line.alt} onError={usePlaceholder} /></div>
       <div className="bag-line-details">
         <p className="bag-line-brand">{line.brand}</p>
         <h2>{line.name}</h2>

@@ -8,6 +8,7 @@ function VariantDialog({ product, onClose, onAdd, isAtMaximum = () => false, ini
   const sizeGroupRef = useRef(null)
   const [size, setSize] = useState(initialSize)
   const [colour, setColour] = useState(initialColour)
+  const [imageSource, setImageSource] = useState(product.image)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -43,11 +44,17 @@ function VariantDialog({ product, onClose, onAdd, isAtMaximum = () => false, ini
     onAdd(product, size, colour)
   }
 
+  function usePlaceholder(event) {
+    if (event.currentTarget.dataset.fallback) return
+    event.currentTarget.dataset.fallback = 'true'
+    setImageSource('/placeholder-shoe.svg')
+  }
+
   return createPortal(
     <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <section className="variant-dialog" role="dialog" aria-modal="true" aria-labelledby="variant-dialog-title" ref={dialogRef}>
         <button className="dialog-close tap-target" type="button" aria-label="Close variant picker" onClick={onClose} ref={closeButtonRef}>×</button>
-        <div className="dialog-product"><img src={product.image} alt="" /><div><p>{product.brand}</p><h2 id="variant-dialog-title">{product.name}</h2><strong>{formatMoney(product.price)}</strong></div></div>
+        <div className="dialog-product"><img className={product.imageFix ? 'image-fix' : undefined} src={imageSource} alt={product.alt} onError={usePlaceholder} /><div><p>{product.brand}</p><h2 id="variant-dialog-title">{product.name}</h2><strong>{formatMoney(product.price)}</strong></div></div>
         <fieldset className="variant-fieldset" ref={sizeGroupRef} tabIndex="-1" aria-describedby={error ? 'size-error' : undefined}>
           <legend>Choose {product.category === 'Accessories' ? 'size' : 'UK size'}</legend>
           <div className="radio-chips">{product.variants.sizes.map((option) => <label className="radio-chip" key={option}><input type="radio" name="size" value={option} checked={size === option} onChange={() => { setSize(option); setError('') }} /><span>{option}</span></label>)}</div>

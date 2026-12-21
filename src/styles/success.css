@@ -2,3 +2,6 @@
 @keyframes success-orbit-spin { to { transform: rotate(360deg); } }@keyframes draw-check { to { stroke-dashoffset: 0; } }@keyframes stamp-in { from { opacity: 0; transform: rotate(10deg) scale(.7); } to { opacity: 1; transform: rotate(10deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .success-orbit, .success-check path, .order-stamp { animation: none; }.success-check path { stroke-dashoffset: 0; } }
 @media (max-width: 480px) { .success-page { padding-left: 1rem; padding-right: 1rem; }.success-art { height: 210px; }.order-details dl > div { align-items: flex-start; flex-direction: column; gap: .25rem; }.order-details dd { text-align: left; }.order-id { flex-direction: row !important; }.success-item { grid-template-columns: 52px minmax(0, 1fr) auto; }.success-item img { height: 52px; width: 52px; }.success-item b { font-size: .85rem; } }
+.success-item img { background: #E8E8E8; border-radius: 8px; padding: .45rem; }
+.order-details, .order-items { border-radius: var(--radius-card); }
+.success-item img { background-color: var(--panel-grey); background-image: radial-gradient(circle at 50% 40%, rgba(255,255,255,.35), transparent 65%); border-radius: var(--radius-sm); overflow: hidden; }

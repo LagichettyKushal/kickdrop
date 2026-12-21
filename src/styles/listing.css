@@ -45,3 +45,19 @@
 @media (max-width: 640px) { .dialog-backdrop { align-items: flex-end; padding: 0; }.variant-dialog { border: 1px solid var(--color-border); border-bottom: 0; border-radius: 18px 18px 0 0; margin-bottom: var(--footer-height); max-height: 85vh; max-width: none; padding: 1.25rem; animation: dialog-sheet-up 190ms ease-out both; } }
 @keyframes dialog-sheet-up { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .dialog-backdrop, .variant-dialog { animation: none; } }
+.product-image-panel, .dialog-product img, .bag-line-image, .checkout-item img, .success-item img { background: #E8E8E8; }
+.product-image-panel img, .dialog-product img, .bag-line-image img, .checkout-item img, .success-item img { mix-blend-mode: multiply; object-fit: contain; padding: .75rem; }
+.product-image-panel img { padding: 1.25rem; }
+.hero-art > img { background: #E8E8E8; border-radius: 28%; padding: 1rem; }
+.image-fix { filter: brightness(1.08) contrast(1.06); }
+.hero-art > img.image-fix { filter: brightness(1.08) contrast(1.06) drop-shadow(0 25px 22px rgba(0, 0, 0, .32)); }
+.product-card, .variant-dialog { border-radius: var(--radius-card); }
+.product-image-panel, .dialog-product img { background-color: var(--panel-grey); background-image: radial-gradient(circle at 50% 40%, rgba(255,255,255,.35), transparent 65%); border-radius: var(--radius-card); overflow: hidden; }
+.dialog-product img { border-radius: var(--radius-sm); }
+.image-fix { filter: brightness(1.12) contrast(1.08); }
+.hero-art > img.image-fix { filter: brightness(1.12) contrast(1.08) drop-shadow(0 25px 22px rgba(0, 0, 0, .32)); }
+@media (max-width: 640px) { .variant-dialog { border-radius: var(--radius-card) var(--radius-card) 0 0; } }
+.product-image-panel::after { background: #C6FF00; bottom: 0; content: ''; height: 4px; left: 0; position: absolute; right: 0; z-index: 1; }
+.card-add-button { transform: translateY(calc(100% + 4px)); z-index: 2; }
+.product-card:hover .card-add-button, .product-card:focus-within .card-add-button { transform: translateY(0); }
+@media (hover: none) { .card-add-button { transform: translateY(0); } }
