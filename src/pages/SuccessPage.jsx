@@ -6,12 +6,13 @@ import SuccessAnimation from '../components/SuccessAnimation'
 import { useBag } from '../state/BagContext'
 import { getEstimatedDelivery } from '../utils/deliveryEstimate.js'
 import { formatMoney } from '../utils/formatMoney.js'
+import { isValidOrderRecord } from '../utils/buildOrderRecord.js'
 import '../styles/success.css'
 
 function readOrder() {
   try {
     const order = JSON.parse(localStorage.getItem('kickdrop:v1:lastOrder'))
-    if (!order || typeof order !== 'object' || !/^KD-[A-Z0-9]{8}$/.test(order.orderId) || !order.placedAt || !Array.isArray(order.items) || !order.totals || typeof order.totals.payable !== 'number' || typeof order.paymentLabel !== 'string' || !order.addressSummary) return null
+    if (!isValidOrderRecord(order)) return null
     return { ...order, deliveryEstimate: getEstimatedDelivery(order.placedAt, order.paymentLabel) }
   } catch { return null }
 }
